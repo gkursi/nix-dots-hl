@@ -1,6 +1,7 @@
 - goobers.cloud
 |
 |    various services hosted by https://qweru.xyz
+|    mostly for private use with a few exceptions
 |
 - index
 |    search.goobers.cloud     ~ searxng instance (metasearch engine)
@@ -10,6 +11,7 @@
 |    git.goobers.cloud        ~ forgejo instance (git)
 |    sable.goobers.cloud      ~ sable instance (matrix client)
 |    ntfy.goobers.cloud       ~ ntfy instance
+|    music.goobers.cloud      ~ navidrome instance
 |    ns1.goobers.cloud        ~ nameserver
 |    ns2.goobers.cloud        ~ nameserver
 |

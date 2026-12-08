@@ -13,6 +13,7 @@ let
     serviceConfigB = {
       "git.goobers.cloud" = 8087;
       "api.goobers.cloud" = 8090;
+      "music.goobers.cloud" = 8091;
     };
   in {
     inherit serviceConfigA serviceConfigB;

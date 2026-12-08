@@ -44,5 +44,8 @@ in
   services.iperf3.bind = "192.168.8.210";
 
   boot.swraid.enable = true;
-  boot.swraid.mdadmConf = "ARRAY /dev/md0 metadata=1.2 UUID=eda242e9:d46a85ec:ef2d6ce4:13b330d8";
+  boot.swraid.mdadmConf = ''
+    ARRAY /dev/md0 metadata=1.2 UUID=eda242e9:d46a85ec:ef2d6ce4:13b330d8
+    MAILADDR itsqweru@proton.me
+  '';
 }

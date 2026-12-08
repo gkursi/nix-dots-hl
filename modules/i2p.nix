@@ -5,25 +5,22 @@
 }:
 { config, pkgs, ... }: {
   services.i2pd = {
-    inherit port;
     enable = true;
-    bandwidth = 16;
-    enableIPv6 = true;
-    family = "goobers-cloud";
 
-    proto.http = {
-      enable = true;
-      address = "0.0.0.0";
-      strictHeaders = false;
+    settings = {
+      inherit port;
+      family = "goobers-cloud";
+      bandwidth = 16;
+      ifname4 = interface;
+      # proto.http = {
+      #   enable = true;
+      #   strictHeaders = false;
+      # };
+
+      # proto.httpProxy = {
+      #   enable = true;
+      # };
     };
-
-    proto.httpProxy = {
-      enable = true;
-      address = "0.0.0.0";
-    };
-
-    # address = i2pConfig.external;
-    ifname4 = interface;
 
     inTunnels = builtins.mapAttrs (host: cfg: {
       keys = "${host}-keys.dat";
@@ -32,6 +29,7 @@
       # nginx by default only proxies http, so other service types would break anyways
       type = cfg.type;
       address = cfg.address;
+      host = cfg.address;
     }) tunnels;
   };
 

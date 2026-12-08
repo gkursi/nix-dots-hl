@@ -2,7 +2,7 @@
   hosts,
   useTls ? false,
 }:
-{ ... }:
+{ pkgs, ... }:
 let
   proxyLocalPort = bind: port: {
     listen = [
@@ -62,6 +62,7 @@ in
 {
   services.nginx = {
     enable = true;
+    package = pkgs.nginxMainline;
 
     virtualHosts = hosts {
       upstream = mkUpstreamProxy;

@@ -77,7 +77,7 @@ in
 
         wireguard =
           let
-            i2pPort = self.local.mrrow.modules.i2p.port;
+            #i2pPort = self.local.mrrow.modules.i2p.port;
           in
           {
             inherit peers;
@@ -88,26 +88,25 @@ in
               "${self.local.mrrow.dns."mrrow.local.wg"}/32"
             ];
 
-            tcpPorts = config.servicePortsA ++ [ i2pPort ];
-            udpPorts = [ i2pPort ];
+            tcpPorts = config.servicePortsA; #++ [ i2pPort ];
+            #udpPorts = [ i2pPort ];
           };
 
-        i2p = {
-          interface = "wg0";
-          # external = self.de24fire.vpsA.target;
-          port = 11827;
+        # i2p = {
+        #   interface = "wg0";
+        #   # external = self.de24fire.vpsA.target;
+        #   port = 11827;
 
-          tunnels = {
-            "search" = {
-              type = "http";
-              address = "127.0.0.1";
-              port = 8080;
-            };
-          };
-        };
+        #   tunnels = {
+        #     "search" = {
+        #       type = "http";
+        #       address = "127.0.0.1";
+        #       port = 8080;
+        #     };
+        #   };
+        # };
 
         nginx = {
-          # each host has its own port
           hosts = gen: gen.upstream "192.168.0.1" config.serviceConfigA;
           useTls = false;
         };
@@ -128,7 +127,7 @@ in
     modules = {
       wireguard =
         let
-          i2pPort = self.local.mrrow.modules.i2p.port;
+          # i2pPort = self.local.mrrow.modules.i2p.port;
         in
         {
           publicKey = "aUa85pj9cUyt0HSsCfESkvMYxqzxGu2RYCr1OGVTeyI=";
@@ -141,7 +140,7 @@ in
           peers = peers;
 
           tcpPorts = config.servicePortsB ++ [
-            i2pPort
+            # i2pPort
             25565
           ];
         };
@@ -152,6 +151,11 @@ in
 
       api = {
         drive = self.local.mrrrow.drives.primary;
+      };
+
+      navidrome = {
+        drive = self.local.mrrrow.drives.primary;
+        music = self.local.mrrrow.drives.music;
       };
 
       nginx = {
@@ -171,6 +175,7 @@ in
 
     drives = {
       primary = "/mnt/container";
+      music = "/mnt/music";
     };
   };
 }
